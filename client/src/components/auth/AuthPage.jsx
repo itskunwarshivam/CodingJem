@@ -41,8 +41,13 @@ export default function AuthPage() {
       } else if (data.suspensionStatus === 'Banned') {
         setError('⛔ Your account has been permanently banned from CodingJem.');
       } else {
-        setError(err.message || 'Something went wrong');
-      }
+  setError(
+    err?.response?.data?.error ||
+    err?.response?.data?.message ||
+    err?.message ||
+    'Login failed. Please check your email and password.'
+  );
+}
     } finally { setLoading(false); }
   };
 
