@@ -1,0 +1,1083 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodingJem â€” CodingJem Intelligence Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/env.js"></script>
+</head>
+<body class="role-farmer">
+
+  <!-- ====================================================
+       Header & Global Settings Bar
+       ==================================================== -->
+  <header>
+    <div class="logo-section">
+      <div style="font-size: 1.8rem;">ðŸŒ¾</div>
+      <div>
+        <h1>CodingJem</h1>
+        <div class="font-xs font-muted" style="letter-spacing: 0.5px;">INTELLIGENCE & ESCROW LINK</div>
+      </div>
+    </div>
+
+
+
+    <!-- User Info & Role Controls -->
+    <div class="header-controls">
+      <div class="badge-count-container" onclick="App.switchTab('grievances')">
+        <span class="badge-icon">ðŸ””</span>
+        <span id="notification-badge-el" class="badge-count">0</span>
+      </div>
+
+      <!-- Registered user greeting chip -->
+      <div id="header-user-chip" style="display:flex;align-items:center;gap:10px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:22px;padding:4px 14px;">
+        <span id="header-user-avatar" style="font-size:1.15rem; cursor:pointer;" onclick="App.openEditProfileModal()" title="Click to edit profile photo">ðŸ‘¨â€ðŸŒ¾</span>
+        <div style="display:flex;flex-direction:column;cursor:pointer;" onclick="App.openEditProfileModal()">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="header-user-name" class="font-xs" style="color:#22c55e;font-weight:700;">User</span>
+            <span id="header-user-role-badge" class="badge" style="background:rgba(34,197,94,0.2);color:#22c55e;font-size:0.65rem;padding:1px 6px;border-radius:10px;">Farmer</span>
+          </div>
+          <span id="header-user-location" class="font-xs font-muted" style="font-size:0.68rem;"></span>
+        </div>
+        <button onclick="App.openEditProfileModal()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);cursor:pointer;font-size:0.72rem;color:#f1f5f9;padding:3px 8px;border-radius:6px;transition:all 0.2s;" title="Edit Profile (Name, Email, Role, Location, Photo)">âœï¸ Edit Profile</button>
+        <button onclick="App.logout()" style="background:none;border:none;cursor:pointer;font-size:0.72rem;color:#94a3b8;padding:2px 6px;border-radius:4px;transition:color 0.2s;" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color='#94a3b8'">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================
+       Application Sidebar Navigation
+       ==================================================== -->
+  <div class="app-container">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <!-- Farmer Tabs -->
+        <a href="#" class="farmer-link active" data-tab="overview">ðŸ“Š Overview Summary</a>
+        <a href="#" class="farmer-link" data-tab="market-intel">ðŸ“ˆ Mandi Intelligence</a>
+        <a href="#" class="farmer-link" data-tab="lots">ðŸŒ¾ My Crop Lots</a>
+        <a href="#" class="farmer-link" data-tab="offers">ðŸ¤ Buyer Offers</a>
+        <a href="#" class="farmer-link" data-tab="storage">ðŸ¬ Warehousing</a>
+        <a href="#" class="farmer-link" data-tab="logistics">ðŸšš Transport requests</a>
+        <a href="#" class="farmer-link" data-tab="payments">ðŸ’° Escrow Payments</a>
+        <a href="#" class="farmer-link" data-tab="grievances">âš ï¸ Dispute Board</a>
+
+        <!-- Buyer Tabs -->
+        <a href="#" class="buyer-link" data-tab="marketplace">ðŸ›’ Browse Crop Lots</a>
+        <a href="#" class="buyer-link" data-tab="buyer-demands">ðŸ“¢ Demand Center</a>
+        <a href="#" class="buyer-link" data-tab="buyer-offers">ðŸ¤ My Active Bids</a>
+        <a href="#" class="buyer-link" data-tab="buyer-transactions">ðŸ“¦ Purchases History</a>
+
+        <!-- Logistics Tabs -->
+        <a href="#" class="logistics-link" data-tab="jobs">ðŸ“‹ Shipments Board</a>
+        <a href="#" class="logistics-link" data-tab="tracking">ðŸ“ Vehicle Tracking</a>
+
+        <!-- Admin Tabs -->
+        <a href="#" class="admin-link" data-tab="admin-overview">ðŸ“Š Systems Analytics</a>
+        <a href="#" class="admin-link" data-tab="admin-transactions">ðŸ“¦ Traded Audits</a>
+        <a href="#" class="admin-link" data-tab="admin-disputes">âš–ï¸ Disputes Panel</a>
+        <a href="#" class="admin-link" data-tab="admin-users">ðŸ‘¥ KYC Verification</a>
+        <a href="#" class="admin-link" data-tab="admin-data">âš™ï¸ API Connectors</a>
+        <a href="#" class="admin-link" data-tab="admin-matching">ðŸŽ›ï¸ Matching Engine</a>
+      </nav>
+    </aside>
+
+    <!-- ====================================================
+         Main Dashboard Panel Display
+         ==================================================== -->
+    <main>
+      
+      <!-- 1. FARMER OVERVIEW TAB -->
+      <section id="panel-overview" class="dashboard-panel active">
+        <div id="farmer-overview-summary" class="summary-cards-row">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Trend Graph -->
+          <div class="glass-panel grid-2-colspan span-2" style="grid-column: span 2; height: 350px;">
+            <div class="flex justify-between align-center margin-bottom">
+              <h3>7-Day Mandi Price Chart</h3>
+              <div class="flex gap-2">
+                <span class="font-xs font-muted">Select Commodity:</span>
+                <select id="market-commodity-select" class="select-styled" style="padding: 4px 10px; font-size: 0.8rem;">
+                  <option value="Wheat">Wheat (à¤—à¥‡à¤‚à¤¹à¥‚)</option>
+                  <option value="Paddy">Paddy (à¤§à¤¾à¤¨)</option>
+                  <option value="Mustard">Mustard (à¤¸à¤°à¤¸à¥‹à¤‚)</option>
+                  <option value="Soyabean">Soyabean (à¤¸à¥‹à¤¯à¤¾à¤¬à¥€à¤¨)</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-container" style="height: calc(100% - 60px);">
+              <canvas id="overview-trend-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Quick Lists -->
+          <div class="glass-panel" style="height: 350px; overflow-y: auto;">
+            <h3>My Active Crop Lots</h3>
+            <div id="overview-lots-list" class="margin-top">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="text-center margin-top">
+              <button class="btn btn-secondary btn-sm" onclick="App.switchTab('lots')">Manage Lots</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending offer banner alerts -->
+        <div class="glass-panel margin-top flex justify-between align-center" style="border-left: 4px solid var(--amber);">
+          <div class="flex align-center gap-4">
+            <span style="font-size: 1.8rem;">ðŸ¤</span>
+            <div>
+              <h4 class="text-green">Bids Awaiting Your Acceptance</h4>
+              <p class="font-xs font-muted">You have <strong id="active-offers-badge-count">0</strong> active buyer offers matching listed crop specifications.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="App.switchTab('offers')">Compare Offers</button>
+        </div>
+      </section>
+
+      <!-- 2. FARMER MANDI INTELLIGENCE -->
+      <section id="panel-market-intel" class="dashboard-panel">
+        <div class="flex justify-between align-center margin-bottom">
+          <div>
+            <h2>Mandi Price Discovery Hub</h2>
+            <p class="font-xs font-muted">Official agricultural market listings normalized from AGMARKNET feeds.</p>
+          </div>
+          
+          <div class="flex gap-2">
+            <select id="market-district-select" class="select-styled">
+              <option value="Raipur">Raipur (à¤°à¤¾à¤¯à¤ªà¥à¤°)</option>
+              <option value="Durg">Durg (à¤¦à¥à¤°à¥à¤—)</option>
+              <option value="Bilaspur">Bilaspur (à¤¬à¤¿à¤²à¤¾à¤¸à¤ªà¥à¤°)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Prices list table -->
+          <div class="glass-panel" style="grid-column: span 2;">
+            <h3>Market Arrivals & Daily Modal Rates</h3>
+            <div class="table-responsive margin-top">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Market (Mandi)</th>
+                    <th>Min Price</th>
+                    <th>Max Price</th>
+                    <th>Modal Rate</th>
+                    <th>Arrival Vol.</th>
+                    <th>7d Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="mandi-prices-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Estimator Tool -->
+          <div class="glass-panel flex flex-col justify-between">
+            <div>
+              <h3>Net Realization Calculator</h3>
+              <p class="font-xs font-muted margin-bottom">Estimate payout values after logistics deductions.</p>
+              
+              <div class="form-group">
+                <label>Expected Quantity (Q):</label>
+                <input id="calc-quantity" type="number" class="input-styled" value="50" oninput="App.calculateEstimatedRealization()">
+              </div>
+              <div class="form-group">
+                <label>Distance to Mandi (km):</label>
+                <input id="calc-distance" type="number" class="input-styled" value="25" oninput="App.calculateEstimatedRealization()">
+              </div>
+            </div>
+
+            <div class="calculator-results border-top padding-top margin-top">
+              <div class="flex justify-between font-xs margin-bottom">
+                <span>Gross Market Value (<span id="calc-commodity">Wheat</span>):</span>
+                <span id="calc-gross-value">â‚¹0</span>
+              </div>
+              <div class="flex justify-between font-xs margin-bottom">
+                <span>Est. Transport Cost:</span>
+                <span id="calc-transport-cost">-â‚¹0</span>
+              </div>
+              <div class="flex justify-between font-xs margin-bottom">
+                <span>Mandi Commission Fee (2%):</span>
+                <span id="calc-commission">-â‚¹0</span>
+              </div>
+              <div class="flex justify-between bold-text border-top padding-top text-green">
+                <span>Net Realization:</span>
+                <span id="calc-net-realization">â‚¹0</span>
+              </div>
+              <div class="text-right font-xs font-muted margin-top">
+                Net realized price per quintal: <strong id="calc-net-per-q">â‚¹0/Q</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel margin-top" style="height: 300px;">
+          <h3>Regional Prices Comparison & Arrivals Volumes</h3>
+          <div class="chart-container" style="height: calc(100% - 30px);">
+            <canvas id="intel-comparison-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MY CROP LOTS TAB -->
+      <section id="panel-lots" class="dashboard-panel">
+        <div class="grid grid-3">
+          <!-- Left side: lots listings -->
+          <div style="grid-column: span 2;">
+            <h2>My Crop Inventory Lots</h2>
+            <p class="font-xs font-muted margin-bottom">Digital crop declarations listed for verification and buyer matching.</p>
+            
+            <div id="my-lots-container" class="grid grid-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Right side: lot creation form -->
+          <div class="glass-panel">
+            <h3>Create Digital Crop Lot</h3>
+            <p class="font-xs font-muted margin-bottom">List crop volume and specify parameters for AGMARK evaluations.</p>
+            
+            <div class="form-group">
+              <label>Select Commodity:</label>
+              <select id="lot-commodity" class="select-styled">
+                <option value="Wheat">Wheat (à¤—à¥‡à¤‚à¤¹à¥‚)</option>
+                <option value="Paddy">Paddy (à¤§à¤¾à¤¨)</option>
+                <option value="Mustard">Mustard (à¤¸à¤°à¤¸à¥‹à¤‚)</option>
+                <option value="Soyabean">Soyabean (à¤¸à¥‹à¤¯à¤¾à¤¬à¥€à¤¨)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>Variety:</label>
+              <select id="lot-variety" class="select-styled">
+                <option value="Lok-1">Lok-1</option>
+                <option value="Sharbati">Sharbati</option>
+                <option value="Basmati-1121">Basmati-1121</option>
+                <option value="Pusa Bold">Pusa Bold</option>
+              </select>
+            </div>
+
+            <div class="grid grid-2 form-group">
+              <div>
+                <label>Quantity (Q):</label>
+                <input id="lot-qty" type="number" class="input-styled" placeholder="e.g. 50" value="50">
+              </div>
+              <div>
+                <label>Expected Price (â‚¹/Q):</label>
+                <input id="lot-price" type="number" class="input-styled" placeholder="e.g. 2500" value="2550">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Harvest Date:</label>
+              <input id="lot-harvest-date" type="date" class="input-styled" value="2026-08-22">
+            </div>
+
+            <div class="border-top margin-top padding-top">
+              <h4 class="margin-bottom">Quality Specifications (AGMARK Limits)</h4>
+              
+              <div class="form-group">
+                <label>Moisture Content (%):</label>
+                <input id="lot-moisture" type="number" step="0.1" class="input-styled" value="11.5">
+              </div>
+
+              <div class="form-group">
+                <label>Foreign Matter / Impurities (%):</label>
+                <input id="lot-foreign" type="number" step="0.01" class="input-styled" value="0.4">
+              </div>
+
+              <div class="form-group">
+                <label>Damaged Grains (%):</label>
+                <input id="lot-damaged" type="number" step="0.1" class="input-styled" value="0.8">
+              </div>
+            </div>
+
+            <button class="btn btn-primary margin-top" style="width: 100%" onclick="App.submitLotForm()">Register & Match Lot</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. OFFERS COMPARISON TAB -->
+      <section id="panel-offers" class="dashboard-panel">
+        <h2>Institutional Buyer Offers</h2>
+        <p class="font-xs font-muted margin-bottom">Compare competitive bids from verified processors and wholesalers.</p>
+
+        <div id="offers-comparison-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 5. STORAGE WAREHOUSING TAB -->
+      <section id="panel-storage" class="dashboard-panel">
+        <div class="flex justify-between align-center margin-bottom">
+          <div>
+            <h2>Warehouse Registry Marketplace</h2>
+            <p class="font-xs font-muted">Discover storage availability under the WDRA registration network.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-xs font-muted">Verify crop specs:</span>
+            <select id="storage-crop-select" class="select-styled" onchange="App.renderStorageMarketplace()">
+              <option value="Wheat">Wheat</option>
+              <option value="Paddy">Paddy</option>
+              <option value="Mustard">Mustard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Storage listing grids -->
+          <div id="warehouse-listings" style="grid-column: span 2; display: flex; flex-direction: column; gap: 15px;">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- ROI Feasibility Panel -->
+          <div id="storage-roi-output" class="glass-panel">
+            <!-- Calculates storage profits dynamics -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LOGISTICS REQUESTS TAB -->
+      <section id="panel-logistics" class="dashboard-panel">
+        <h2>My Logistics Transactions</h2>
+        <p class="font-xs font-muted margin-bottom">Book vehicles and track delivery routes of crop sales.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Commodity</th>
+                  <th>Buyer</th>
+                  <th>Logistics Provider</th>
+                  <th>Est. Cost</th>
+                  <th>Transit Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="logistics-requests-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PAYMENTS TAB -->
+      <section id="panel-payments" class="dashboard-panel">
+        <h2>Escrow Payout Audits</h2>
+        <p class="font-xs font-muted margin-bottom">Verification logs of UPI/NeFT transaction disbursements.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Commodity</th>
+                  <th>Quantity</th>
+                  <th>Amount</th>
+                  <th>Buyer</th>
+                  <th>Delivery Status</th>
+                  <th>Payment Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="payments-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DISPUTES TAB -->
+      <section id="panel-grievances" class="dashboard-panel">
+        <h2>Dispute Grievances Panel</h2>
+        <p class="font-xs font-muted margin-bottom">Grievances filed with contract review arbiters.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dispute ID</th>
+                  <th>Transaction ID</th>
+                  <th>Raised By</th>
+                  <th>Status</th>
+                  <th>Complaint Reason</th>
+                  <th>Resolution Summary</th>
+                </tr>
+              </thead>
+              <tbody id="grievances-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. BUYER LOTS MARKETPLACE TAB -->
+      <section id="panel-marketplace" class="dashboard-panel">
+        <h2>Marketplace Listings</h2>
+        <p class="font-xs font-muted margin-bottom">Procure aggregated crop lot volumes directly from farmers.</p>
+
+        <div id="buyer-lots-grid" class="grid grid-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 10. BUYER DEMAND CENTER -->
+      <section id="panel-buyer-demands" class="dashboard-panel">
+        <div class="grid grid-3">
+          <!-- Demand table -->
+          <div style="grid-column: span 2;">
+            <h2>Buyer Crop Demands</h2>
+            <p class="font-xs font-muted margin-bottom">Active listings published to matching farmer channels.</p>
+            
+            <div class="glass-panel">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Demand ID</th>
+                      <th>Commodity</th>
+                      <th>Quantity Needed</th>
+                      <th>Quality Spec Target</th>
+                      <th>Max Price Target</th>
+                      <th>Unloading Point</th>
+                      <th>Delivery Deadline</th>
+                    </tr>
+                  </thead>
+                  <tbody id="buyer-demands-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Create demand form -->
+          <div class="glass-panel">
+            <h3>Publish Crop Demand</h3>
+            <p class="font-xs font-muted margin-bottom">Specify buying parameters to attract supply matches.</p>
+
+            <div class="form-group">
+              <label>Commodity:</label>
+              <select id="demand-commodity" class="select-styled">
+                <option value="Wheat">Wheat</option>
+                <option value="Paddy">Paddy</option>
+                <option value="Mustard">Mustard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Quantity (Q):</label>
+              <input id="demand-qty" type="number" class="input-styled" value="100">
+            </div>
+
+            <div class="form-group">
+              <label>Max Price Target (â‚¹/Q):</label>
+              <input id="demand-price" type="number" class="input-styled" value="2600">
+            </div>
+
+            <div class="form-group">
+              <label>Required Quality Standard:</label>
+              <input id="demand-qual" type="text" class="input-styled" value="Grade A Moisture < 12%">
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Depot Location:</label>
+              <input id="demand-loc" type="text" class="input-styled" value="Raipur Warehouse">
+            </div>
+
+            <button class="btn btn-primary margin-top" style="width: 100%" onclick="App.submitBuyerDemand()">Publish Demand</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. BUYER ACTIVE BIDS -->
+      <section id="panel-buyer-offers" class="dashboard-panel">
+        <h2>My Active Bid Offers</h2>
+        <p class="font-xs font-muted margin-bottom">Current active pricing bids submitted for farmer lot listings.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Offer ID</th>
+                  <th>Lot ID</th>
+                  <th>Offered Price</th>
+                  <th>Quantity</th>
+                  <th>Total Amount</th>
+                  <th>Terms</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="buyer-offers-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. BUYER TRANSACTIONS -->
+      <section id="panel-buyer-transactions" class="dashboard-panel">
+        <h2>Purchases Ledger</h2>
+        <p class="font-xs font-muted margin-bottom">Invoices of completed and active bulk procurement lots.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Commodity</th>
+                  <th>Quantity</th>
+                  <th>Amount</th>
+                  <th>Seller</th>
+                  <th>Delivery</th>
+                  <th>Escrow Payout</th>
+                </tr>
+              </thead>
+              <tbody id="buyer-transactions-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. LOGISTICS CARRIER BOARD -->
+      <section id="panel-jobs" class="dashboard-panel">
+        <h2>Pending Dispatch Deliveries</h2>
+        <p class="font-xs font-muted margin-bottom">Accept logistics requests and assign carrier trucks.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Cargo Details</th>
+                  <th>Origin (Farmer)</th>
+                  <th>Destination (Buyer)</th>
+                  <th>Freight Value</th>
+                  <th>Delivery State</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="logistics-jobs-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. LOGISTICS VEHICLE TRACKER -->
+      <section id="panel-tracking" class="dashboard-panel">
+        <h2>Live Logistics Route Tracking</h2>
+        <p class="font-xs font-muted margin-bottom">Update transit milestones and coordinates on cargo shipments.</p>
+
+        <div class="flex gap-4 margin-bottom">
+          <input id="tracking-id-input" type="text" class="input-styled flex-1" placeholder="Enter Transaction ID (e.g. TXN-2026-00891)">
+          <button id="track-btn" class="btn btn-primary" onclick="App.trackShipment()">Track Shipments</button>
+        </div>
+
+        <div id="tracking-result-box">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 15. ADMIN ANALYTICS SUMMARY -->
+      <section id="panel-admin-overview" class="dashboard-panel">
+        <h2>Marketplace Systems Analytics</h2>
+        <p class="font-xs font-muted margin-bottom">Global parameters, volumes traded, and margins audits.</p>
+
+        <div id="admin-metrics-row" class="summary-cards-row">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Traded value trend -->
+          <div class="glass-panel" style="height: 300px;">
+            <h3>Monthly Volume Traded</h3>
+            <div class="chart-container" style="height: calc(100% - 30px);">
+              <canvas id="admin-volume-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Realization index -->
+          <div class="glass-panel" style="height: 300px;">
+            <h3>Farmer Net Realization Comparison</h3>
+            <div class="chart-container" style="height: calc(100% - 30px);">
+              <canvas id="admin-realization-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Crop shares -->
+          <div class="glass-panel" style="height: 300px;">
+            <h3>Commodity Volume Distribution</h3>
+            <div class="chart-container" style="height: calc(100% - 30px);">
+              <canvas id="admin-demand-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. ADMIN TRANSACTION AUDITS -->
+      <section id="panel-admin-transactions" class="dashboard-panel">
+        <h2>Ecosystem Traded Audits</h2>
+        <p class="font-xs font-muted margin-bottom">Global ledger logs monitoring buyer payment dispersals.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Crop</th>
+                  <th>Qty</th>
+                  <th>Amount</th>
+                  <th>Farmer</th>
+                  <th>Buyer</th>
+                  <th>Delivery</th>
+                  <th>Escrow Pay</th>
+                  <th>Audit Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-transactions-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. ADMIN DISPUTES MODERATOR -->
+      <section id="panel-admin-disputes" class="dashboard-panel">
+        <h2>Disputes Mediator Board</h2>
+        <p class="font-xs font-muted margin-bottom">Review complaints and arbitrate escrow releases.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dispute ID</th>
+                  <th>Transaction ID</th>
+                  <th>Complainant</th>
+                  <th>Dispute Type</th>
+                  <th>Details</th>
+                  <th>Status</th>
+                  <th>Resolution</th>
+                </tr>
+              </thead>
+              <tbody id="admin-disputes-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. ADMIN KYC / USERS DB -->
+      <section id="panel-admin-users" class="dashboard-panel">
+        <h2>User Accounts KYC Audits</h2>
+        <p class="font-xs font-muted margin-bottom">Approve business entity documentation and farmer profiles.</p>
+
+        <div class="glass-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Company/Entity Name</th>
+                  <th>Assigned Role</th>
+                  <th>Contact</th>
+                  <th>Location</th>
+                  <th>Verification Status</th>
+                  <th>Verification Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. ADMIN CONNECTORS CONFIG -->
+      <section id="panel-admin-data" class="dashboard-panel">
+        <h2>Government & External API Connectors</h2>
+        <p class="font-xs font-muted margin-bottom">Manage API endpoints, keys, environment parameters, and adapter status logs.</p>
+
+        <!-- Credentials Inputs Form -->
+        <div class="glass-panel margin-bottom">
+          <h3>Environment Credentials & API Keys</h3>
+          <p class="font-xs font-muted margin-bottom">Keys configured here will update runtime environment settings in localStorage without hardcoding.</p>
+          
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label>Supabase Project URL:</label>
+              <input id="env-supabase-url" type="text" class="input-styled" placeholder="https://your-project.supabase.co">
+            </div>
+
+            <div class="form-group">
+              <label>Supabase Anon / Public Key:</label>
+              <input id="env-supabase-key" type="password" class="input-styled" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+            </div>
+
+            <div class="form-group">
+              <label>data.gov.in API Key:</label>
+              <input id="env-datagov-key" type="password" class="input-styled" placeholder="Paste data.gov.in API Key">
+            </div>
+
+            <div class="form-group">
+              <label>data.gov.in Yield Resource ID:</label>
+              <input id="env-datagov-yield-id" type="text" class="input-styled" placeholder="Paste Yield Statistics Resource ID">
+            </div>
+
+            <div class="form-group">
+              <label>OpenWeather API Key:</label>
+              <input id="env-openweather-key" type="password" class="input-styled" placeholder="Paste OpenWeather API Key">
+            </div>
+
+            <div class="form-group">
+              <label>ISRO Bhuvan Access Token:</label>
+              <input id="env-bhuvan-token" type="password" class="input-styled" placeholder="Paste Bhuvan API Token">
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+              <label>ISRO Bhuvan Layer ID (Optional):</label>
+              <input id="env-bhuvan-layer" type="text" class="input-styled" placeholder="e.g. crop_health_ndvi">
+            </div>
+          </div>
+
+          <div class="border-top margin-top padding-top flex justify-between align-center">
+            <span class="font-xs font-muted">Note: Credentials can also be supplied locally inside <code class="mono-code">js/env.js</code></span>
+            <button class="btn btn-primary" onclick="App.saveEnvCredentials()">Save Credentials</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2 margin-bottom">
+          <!-- API controls toggler -->
+          <div class="glass-panel">
+            <h3>Adapter Connectors Switches</h3>
+            <p class="font-xs font-muted margin-bottom">Toggle switches to simulate CORS limits, network downtime, and cached mode.</p>
+            
+            <div class="flex flex-col gap-4">
+              <div class="flex justify-between align-center border-bottom padding-bottom">
+                <div>
+                  <strong>AGMARKNET Price Feed</strong>
+                  <div class="font-xs font-muted">Mandi daily lists database API</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="App.toggleConfigApi('agmarknet')">Toggle Online/Cache</button>
+              </div>
+
+              <div class="flex justify-between align-center border-bottom padding-bottom">
+                <div>
+                  <strong>data.gov.in Statistics Portal</strong>
+                  <div class="font-xs font-muted">Aggregated crop yields databases</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="App.toggleConfigApi('dataGov')">Toggle Online/Cache</button>
+              </div>
+
+              <div class="flex justify-between align-center border-bottom padding-bottom">
+                <div>
+                  <strong>OpenWeather Service</strong>
+                  <div class="font-xs font-muted">Live precipitation and temperature alerts</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="App.toggleConfigApi('openweather')">Toggle Online/Cache</button>
+              </div>
+
+              <div class="flex justify-between align-center border-bottom padding-bottom">
+                <div>
+                  <strong>ISRO Bhuvan Maps Service</strong>
+                  <div class="font-xs font-muted">Geospatial overlays layers map</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="App.toggleConfigApi('bhuvan')">Toggle Online/Cache</button>
+              </div>
+
+              <div class="flex justify-between align-center">
+                <div>
+                  <strong>WDRA Warehouse Registry</strong>
+                  <div class="font-xs font-muted">Storage options (Simulated MVP Data)</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="App.toggleConfigApi('warehouse')">Toggle Online/Cache</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connection logs -->
+          <div class="glass-panel">
+            <h3>Active API Integrations Logs</h3>
+            <p class="font-xs font-muted margin-bottom">Status and payloads synced from adapters.</p>
+            <div id="admin-api-logs" class="flex flex-col gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 20. ADMIN MATCHING CONFIG -->
+      <section id="panel-admin-matching" class="dashboard-panel">
+        <h2>Matching Algorithms Weightings</h2>
+        <p class="font-xs font-muted margin-bottom">Tweak weight distribution percentages for the buyer discovery matching engine.</p>
+
+        <div class="glass-panel" style="max-width: 600px;">
+          <h3>Configure Weights (%)</h3>
+          <p class="font-xs font-muted margin-bottom">Allocate percentages. Total summation must equal exactly 100%.</p>
+
+          <div class="form-group margin-bottom">
+            <div class="flex justify-between font-xs">
+              <label>Price Compatibility weight:</label>
+              <span id="lbl-w-price">30%</span>
+            </div>
+            <input id="w-price" type="range" min="0" max="100" class="slider" oninput="document.getElementById('lbl-w-price').textContent = this.value + '%'; App.checkWeightsSum()">
+          </div>
+
+          <div class="form-group margin-bottom">
+            <div class="flex justify-between font-xs">
+              <label>Distance Proximity weight:</label>
+              <span id="lbl-w-distance">20%</span>
+            </div>
+            <input id="w-distance" type="range" min="0" max="100" class="slider" oninput="document.getElementById('lbl-w-distance').textContent = this.value + '%'; App.checkWeightsSum()">
+          </div>
+
+          <div class="form-group margin-bottom">
+            <div class="flex justify-between font-xs">
+              <label>Quantity Requirement weight:</label>
+              <span id="lbl-w-quantity">15%</span>
+            </div>
+            <input id="w-quantity" type="range" min="0" max="100" class="slider" oninput="document.getElementById('lbl-w-quantity').textContent = this.value + '%'; App.checkWeightsSum()">
+          </div>
+
+          <div class="form-group margin-bottom">
+            <div class="flex justify-between font-xs">
+              <label>Quality Grade Spec weight:</label>
+              <span id="lbl-w-quality">20%</span>
+            </div>
+            <input id="w-quality" type="range" min="0" max="100" class="slider" oninput="document.getElementById('lbl-w-quality').textContent = this.value + '%'; App.checkWeightsSum()">
+          </div>
+
+          <div class="form-group margin-bottom">
+            <div class="flex justify-between font-xs">
+              <label>Buyer Pay Score / Reliability weight:</label>
+              <span id="lbl-w-reputation">15%</span>
+            </div>
+            <input id="w-reputation" type="range" min="0" max="100" class="slider" oninput="document.getElementById('lbl-w-reputation').textContent = this.value + '%'; App.checkWeightsSum()">
+          </div>
+
+          <div class="flex justify-between align-center border-top padding-top margin-top">
+            <span id="weights-sum-warning" class="text-green font-xs font-bold">Weights Total: 100% (Must equal 100%)</span>
+            <button class="btn btn-primary" onclick="App.saveMatchingWeights()">Save Weights</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ====================================================
+       Buyer Offer Submission Modal
+       ==================================================== -->
+  <div id="offer-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-lot-title">Wheat Lot (LOT-WHT-XXXX)</h3>
+        <button class="modal-close" onclick="App.closeOfferModal()">âœ•</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="modal-lot-id">
+        
+        <div class="form-group">
+          <label>Quantity Bid (Q):</label>
+          <input type="number" id="modal-qty" class="input-styled" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>Price Bid (â‚¹/Q):</label>
+          <input type="number" id="modal-price" class="input-styled" value="2580">
+        </div>
+
+        <div class="form-group">
+          <label>Logistics Pickup Terms:</label>
+          <select id="modal-pickup" class="select-styled" style="width: 100%;">
+            <option value="Buyer Pickup from Farm Gate">Buyer Pickup from Farm Gate</option>
+            <option value="Seller Delivery to Raipur Depot">Seller Delivery to Raipur Depot</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary margin-top" style="width: 100%" onclick="App.submitBuyerOffer()">Submit Bid Price</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       Edit Profile & Role Management Modal
+       ==================================================== -->
+  <div id="profile-modal" class="modal">
+    <div class="modal-content" style="max-width: 540px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">ðŸ‘¤</span>
+          <div>
+            <h3 style="margin:0; font-size:1.15rem;">Edit User Profile</h3>
+            <span class="font-xs font-muted">Manage your identity, role limits, and regional settings</span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="App.closeEditProfileModal()">âœ•</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Display Photo / Avatar Section (Unlimited changes) -->
+        <div class="form-group" style="background:rgba(255,255,255,0.03); border:1px solid var(--border-slate); border-radius:12px; padding:14px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <label style="margin:0; font-weight:600;">Display Photo / Avatar</label>
+            <span class="font-xs text-green" style="font-size:0.7rem;">âœ“ Unlimited changes</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div id="profile-avatar-preview" class="avatar-preview-box">ðŸ‘¨â€ðŸŒ¾</div>
+            <div style="flex:1;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('ðŸ‘¨â€ðŸŒ¾')">ðŸ‘¨â€ðŸŒ¾</button>
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('ðŸ‘©â€ðŸŒ¾')">ðŸ‘©â€ðŸŒ¾</button>
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('ðŸŒ¾')">ðŸŒ¾</button>
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('ðŸ¤')">ðŸ¤</button>
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('ðŸ¢')">ðŸ¢</button>
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('ðŸš›')">ðŸš›</button>
+                <button type="button" class="avatar-preset-btn" onclick="App.setAvatarPreset('âš™ï¸')">âš™ï¸</button>
+              </div>
+              <label class="btn btn-secondary" style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; font-size:0.75rem; cursor:pointer;">
+                ðŸ“· Upload Custom Image
+                <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" onchange="App.handlePhotoUpload(event)">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Name (Max 2 Changes) -->
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label style="margin:0;">Full Name:</label>
+            <span id="profile-name-quota" class="quota-badge">Changes remaining: 2/2</span>
+          </div>
+          <input type="text" id="profile-name" class="input-styled" placeholder="Your full name">
+        </div>
+
+        <!-- Role (Max 2 Changes) -->
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label style="margin:0;">Account Role:</label>
+            <span id="profile-role-quota" class="quota-badge">Role shifts remaining: 2/2</span>
+          </div>
+          <select id="profile-role" class="select-styled" style="width:100%;">
+            <option value="Farmer">Farmer (à¤•à¤¿à¤¸à¤¾à¤¨)</option>
+            <option value="FPO">FPO (à¤•à¤¿à¤¸à¤¾à¤¨ à¤‰à¤¤à¥à¤ªà¤¾à¤¦à¤• à¤¸à¤‚à¤—à¤ à¤¨)</option>
+            <option value="Buyer">Buyer (à¤¸à¤‚à¤¸à¥à¤¥à¤¾à¤—à¤¤ à¤–à¤°à¥€à¤¦à¤¾à¤°)</option>
+            <option value="Logistics Provider">Logistics Provider (à¤ªà¤°à¤¿à¤µà¤¹à¤¨)</option>
+            <option value="Admin">Administrator (à¤ªà¥à¤°à¤¶à¤¾à¤¸à¤•)</option>
+          </select>
+        </div>
+
+        <!-- Email Address (Unlimited changes) -->
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label style="margin:0;">Email Address:</label>
+            <span class="font-xs font-muted" style="font-size:0.7rem;">âœ“ Unlimited changes</span>
+          </div>
+          <input type="email" id="profile-email" class="input-styled" placeholder="yourname@gmail.com">
+        </div>
+
+        <!-- Registered Mobile Number (Read-only) -->
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label style="margin:0;">Mobile Number (Registered ID):</label>
+            <span class="font-xs font-muted" style="font-size:0.7rem;">Primary Key (Locked)</span>
+          </div>
+          <input type="tel" id="profile-mobile" class="input-styled" readonly disabled style="opacity:0.65; cursor:not-allowed;">
+        </div>
+
+        <!-- State & District Location (Unlimited changes) -->
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label>State / UT:</label>
+            <select id="profile-state" class="select-styled" onchange="App.onProfileStateChange()">
+              <option value="">â€” Select State â€”</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>District:</label>
+            <input type="text" id="profile-district" class="input-styled" placeholder="District name" list="profile-district-list" autocomplete="off">
+            <datalist id="profile-district-list"></datalist>
+          </div>
+        </div>
+
+        <!-- Primary Commodity (Unlimited changes) -->
+        <div class="form-group">
+          <label>Primary Commodity:</label>
+          <select id="profile-commodity" class="select-styled" style="width:100%;">
+            <option value="Wheat">ðŸŒ¾ Wheat (à¤—à¥‡à¤‚à¤¹à¥‚)</option>
+            <option value="Paddy">ðŸš Paddy / Rice (à¤§à¤¾à¤¨ / à¤šà¤¾à¤µà¤²)</option>
+            <option value="Maize">ðŸŒ½ Maize (à¤®à¤•à¥à¤•à¤¾)</option>
+            <option value="Cotton">ðŸª¸ Cotton (à¤•à¤ªà¤¾à¤¸)</option>
+            <option value="Soybean">ðŸ«˜ Soybean (à¤¸à¥‹à¤¯à¤¾à¤¬à¥€à¤¨)</option>
+            <option value="Gram">ðŸ«› Gram / Chickpea (à¤šà¤¨à¤¾)</option>
+            <option value="Sunflower">ðŸŒ» Sunflower (à¤¸à¥‚à¤°à¤œà¤®à¥à¤–à¥€)</option>
+            <option value="Mustard">ðŸŒ¼ Mustard (à¤¸à¤°à¤¸à¥‹à¤‚)</option>
+            <option value="Groundnut">ðŸ¥œ Groundnut (à¤®à¥‚à¤‚à¤—à¤«à¤²à¥€)</option>
+            <option value="Onion">ðŸ§… Onion (à¤ªà¥à¤¯à¤¾à¤œ)</option>
+            <option value="Potato">ðŸ¥” Potato (à¤†à¤²à¥‚)</option>
+            <option value="Tomato">ðŸ… Tomato (à¤Ÿà¤®à¤¾à¤Ÿà¤°)</option>
+          </select>
+        </div>
+
+        <div id="profile-modal-error" class="form-error" style="display:none; margin-bottom:10px;"></div>
+        <div id="profile-modal-success" class="form-success" style="display:none; margin-bottom:10px;"></div>
+
+        <div class="flex justify-between align-center margin-top">
+          <button type="button" class="btn btn-secondary" onclick="App.closeEditProfileModal()">Cancel</button>
+          <button type="button" id="btn-save-profile" class="btn btn-primary" onclick="App.saveProfileChanges()">Save Profile Updates</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN Libraries Inclusion -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Environment Credentials Config & Adapters -->
+  <script src="/js/env.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/geodata.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/api/agmarknet.js"></script>
+  <script src="/js/api/datagov.js"></script>
+  <script src="/js/api/openweather.js"></script>
+  <script src="/js/api/bhuvan.js"></script>
+  <script src="/js/api/warehouse.js"></script>
+  <script src="/js/api/quality.js"></script>
+  
+  <!-- Modules Controllers -->
+  <script src="/js/notifications.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+
+</body>
+</html>
+

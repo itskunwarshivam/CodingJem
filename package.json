@@ -1,0 +1,15 @@
+{
+  "name": "codingjem-platform",
+  "version": "2.0.0",
+  "description": "CodingJem AgriMarket Intelligence Platform — PERN Stack",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names \"API,WEB\" --prefix-colors \"green,cyan\" \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "seed": "cd server && node src/seed.js",
+    "build": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

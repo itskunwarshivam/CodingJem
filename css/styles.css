@@ -1,0 +1,992 @@
+/* AgriMarket Premium Agricultural FinTech Theme */
+/* Color Palette: Deep Navy base with Forest Green primary actions and slate surfaces */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  /* UI Surfaces & Backgrounds */
+  --bg-navy: #0F172A;        /* Main background */
+  --bg-slate: #1E293B;       /* Card and panel background */
+  --bg-light-slate: #334155;  /* Secondary surfaces / hover backgrounds */
+  
+  /* Text High Contrast */
+  --text-white: #F8FAFC;     /* Primary text */
+  --text-muted: #94A3B8;     /* Secondary text */
+  
+  /* 1px Borders */
+  --border-slate: #334155;   
+  
+  /* FinTech Branding Core */
+  --forest-green: #166534;   /* Primary actions, trust, growth */
+  --deep-green: #14532D;     /* Navigation / Headers active background */
+  --fresh-green: #22C55E;    /* Success, active states, positive trends */
+  --lime-accent: #84CC16;    /* Highlights and AI recommendations */
+  --warm-amber: #F59E0B;     /* Warnings, price alerts, pending states */
+  --golden-yellow: #FACC15;  /* Attention, opportunities */
+  --sky-blue: #0EA5E9;       /* Logistics, info, transport */
+  --red-accent: #EF4444;     /* Errors, disputes, failed payments */
+  --neutral-slate: #64748B;  /* Neutral states / standard indicators */
+
+  /* Ambient Glows */
+  --glow-green: rgba(34, 197, 94, 0.05);
+  --glow-blue: rgba(14, 165, 233, 0.05);
+  
+  --sidebar-width: 250px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-navy);
+  color: var(--text-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--text-white);
+}
+
+/* ----------------------------------------------------
+   App Shell Layout (Header, Sidebar, Main)
+   ---------------------------------------------------- */
+
+header {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-slate);
+  padding: 10px 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-section h1 {
+  font-size: 1.35rem;
+  background: linear-gradient(135deg, var(--fresh-green) 0%, var(--lime-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.header-status-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.api-status-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border-slate);
+  font-size: 0.72rem;
+}
+
+.api-status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.api-indicator {
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+}
+
+.status-live {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--fresh-green);
+}
+
+.status-demo {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--warm-amber);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.select-styled {
+  background: var(--bg-slate);
+  color: var(--text-white);
+  border: 1px solid var(--border-slate);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.select-styled:focus {
+  border-color: var(--forest-green);
+  box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.25);
+}
+
+.badge-count-container {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid var(--border-slate);
+  transition: all 0.2s ease;
+}
+
+.badge-count-container:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.badge-icon {
+  font-size: 1.15rem;
+}
+
+.badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--red-accent);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-container {
+  display: flex;
+  margin-top: 70px;
+  flex: 1;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: var(--sidebar-width);
+  background: rgba(15, 23, 42, 0.4);
+  border-right: 1px solid var(--border-slate);
+  position: fixed;
+  top: 70px;
+  bottom: 0;
+  left: 0;
+  padding: 24px 15px;
+  overflow-y: auto;
+  z-index: 99;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-white);
+}
+
+.sidebar-nav a.active {
+  background: rgba(22, 101, 52, 0.15);
+  color: var(--fresh-green);
+  border-color: rgba(34, 197, 94, 0.2);
+  font-weight: 500;
+}
+
+/* Role body tags hide/show */
+.farmer-link, .buyer-link, .logistics-link, .admin-link {
+  display: none !important;
+}
+
+body.role-farmer .farmer-link,
+body.role-fpo .farmer-link {
+  display: flex !important;
+}
+
+body.role-buyer .buyer-link {
+  display: flex !important;
+}
+
+body.role-logistics-provider .logistics-link {
+  display: flex !important;
+}
+
+body.role-admin .admin-link {
+  display: flex !important;
+}
+
+/* Main Panels Frame */
+main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  padding: 30px;
+  background-color: var(--bg-navy);
+}
+
+.dashboard-panel {
+  display: none;
+}
+
+.dashboard-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* ----------------------------------------------------
+   SaaS Panel Glassmorphism / Fintech Cards
+   ---------------------------------------------------- */
+
+.glass-panel {
+  background: var(--bg-slate);
+  border: 1px solid var(--border-slate);
+  border-radius: 16px; /* Large Rounded Cards */
+  padding: 24px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Layout Classes */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.grid { display: grid; }
+.grid-2 { grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.gap-2 { gap: 10px; }
+.gap-4 { gap: 20px; }
+.justify-between { justify-content: space-between; }
+.align-center { align-items: center; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.bold-text { font-weight: 600; }
+.mono-code { font-family: monospace; background: rgba(0,0,0,0.2); padding: 3px 7px; border-radius: 4px; border: 1px solid var(--border-slate); color: var(--lime-accent); }
+
+.margin-bottom { margin-bottom: 24px; }
+.margin-top { margin-top: 24px; }
+.padding-top { padding-top: 24px; }
+.padding-bottom { padding-bottom: 24px; }
+.border-top { border-top: 1px solid var(--border-slate); }
+.border-bottom { border-bottom: 1px solid var(--border-slate); }
+
+.font-xs { font-size: 0.75rem; }
+.font-bold { font-weight: bold; }
+.font-muted { color: var(--text-muted); }
+.text-green { color: var(--fresh-green) !important; }
+.text-danger { color: var(--red-accent) !important; }
+
+/* ----------------------------------------------------
+   Summary FinTech Cards
+   ---------------------------------------------------- */
+
+.summary-cards-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: var(--bg-slate);
+  border: 1px solid var(--border-slate);
+  border-radius: 16px;
+  padding: 20px 24px;
+  flex: 1;
+}
+
+.card-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-white);
+}
+
+.card-trend {
+  font-size: 0.78rem;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.trend-up { color: var(--fresh-green); }
+.trend-down { color: var(--red-accent); }
+
+.recommendation-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: 'Outfit', sans-serif;
+  margin-bottom: 10px;
+}
+
+.rec-sell { background: rgba(34, 197, 94, 0.12); color: var(--fresh-green); border: 1px solid rgba(34, 197, 94, 0.25); }
+.rec-wait { background: rgba(245, 158, 11, 0.12); color: var(--warm-amber); border: 1px solid rgba(245, 158, 11, 0.25); }
+.rec-store { background: rgba(14, 165, 233, 0.12); color: var(--sky-blue); border: 1px solid rgba(14, 165, 233, 0.25); }
+
+.recommendation-reason {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-white);
+  margin-bottom: 10px;
+}
+
+.ai-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.weather-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.weather-icon { font-size: 1.6rem; }
+.weather-title { font-weight: 600; font-size: 0.95rem; color: var(--text-white); }
+.weather-desc { font-size: 0.8rem; color: var(--text-muted); }
+.weather-warning { font-size: 0.75rem; color: var(--warm-amber); border-left: 2px solid var(--warm-amber); padding-left: 8px; line-height: 1.3; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state h3 {
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+/* ----------------------------------------------------
+   Inputs, Forms & FinTech Buttons
+   ---------------------------------------------------- */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.input-styled {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--border-slate);
+  color: var(--text-white);
+  padding: 10px 14px;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.input-styled:focus {
+  border-color: var(--fresh-green);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  font-family: 'Outfit', sans-serif;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--forest-green);
+  color: var(--text-white);
+  border-color: rgba(34, 197, 94, 0.1);
+}
+
+.btn-primary:hover {
+  background: #15803d; /* Darker Forest Green */
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
+}
+
+.btn-secondary {
+  background: var(--bg-light-slate);
+  color: var(--text-white);
+  border-color: var(--border-slate);
+}
+
+.btn-secondary:hover {
+  background: #475569;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+/* Slider Controls */
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-light-slate);
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--fresh-green);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+/* ----------------------------------------------------
+   SaaS Tables
+   ---------------------------------------------------- */
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.data-table th, .data-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.data-table th {
+  background: rgba(15, 23, 42, 0.4);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-table td {
+  font-size: 0.88rem;
+  color: var(--text-white);
+}
+
+.data-table tr:hover {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* ----------------------------------------------------
+   FinTech Status Colors & Badges
+   ---------------------------------------------------- */
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-live, .status-configured, .status-success, .status-paid, .status-delivered { 
+  background: rgba(34, 197, 94, 0.12); 
+  color: var(--fresh-green); 
+}
+
+.status-pending, .status-warning, .status-processing, .status-under-review { 
+  background: rgba(245, 158, 11, 0.12); 
+  color: var(--warm-amber); 
+}
+
+.status-in-transit, .status-info, .status-logistics { 
+  background: rgba(14, 165, 233, 0.12); 
+  color: var(--sky-blue); 
+}
+
+.status-disputed, .status-error, .status-failed, .status-api-error, .status-unavailable { 
+  background: rgba(239, 68, 68, 0.12); 
+  color: var(--red-accent); 
+}
+
+.status-neutral, .status-listed { 
+  background: rgba(100, 116, 139, 0.12); 
+  color: var(--neutral-slate); 
+}
+
+.status-demo { 
+  background: rgba(14, 165, 233, 0.10); 
+  color: var(--sky-blue); 
+}
+
+/* Crop Lot Cards */
+.crop-lot-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+
+.lot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lot-code {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.lot-body h3 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.lot-metrics {
+  display: flex;
+  gap: 15px;
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+
+.lot-quality-summary {
+  background: rgba(15, 23, 42, 0.3);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  border-left: 3px solid var(--lime-accent);
+  margin-bottom: 12px;
+}
+
+.lot-bhuvan-map {
+  background: rgba(15, 23, 42, 0.2);
+  border: 1px dashed var(--border-slate);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.map-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.map-vis {
+  color: var(--sky-blue);
+  letter-spacing: 1px;
+}
+
+.lot-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-slate);
+  padding-top: 10px;
+}
+
+.quality-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.grade-pill {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--fresh-green);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.metric-pill {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+}
+
+/* ----------------------------------------------------
+   Logistics Timeline UI
+   ---------------------------------------------------- */
+
+.timeline {
+  position: relative;
+  padding-left: 20px;
+  border-left: 2px solid var(--border-slate);
+  margin-top: 15px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -27px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sky-blue);
+  border: 2px solid var(--bg-navy);
+}
+
+.timeline-item:last-child .timeline-marker {
+  box-shadow: 0 0 10px var(--sky-blue);
+}
+
+.timeline-content {
+  padding-left: 10px;
+}
+
+.timeline-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.timeline-status {
+  font-size: 0.88rem;
+  margin: 2px 0;
+}
+
+/* ----------------------------------------------------
+   Modals
+   ---------------------------------------------------- */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(9, 13, 22, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+}
+
+.modal-content {
+  background: var(--bg-slate);
+  border: 1px solid var(--border-slate);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 480px;
+  margin: 100px auto;
+  padding: 24px;
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.6);
+  animation: slideDown 0.25s ease-out forwards;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-slate);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+  color: var(--text-white);
+}
+
+.quota-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.quota-badge.locked {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.avatar-preview-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 2px solid var(--border-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(34,197,94,0.2);
+}
+
+.avatar-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-preset-btn {
+  font-size: 1.3rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.avatar-preset-btn:hover {
+  background: rgba(34,197,94,0.15);
+  border-color: var(--green);
+  transform: scale(1.1);
+}
+
+/* ----------------------------------------------------
+   Floating FinTech Notification Toasts
+   ---------------------------------------------------- */
+
+.toast-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 99999;
+  max-width: 360px;
+}
+
+.toast-card {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-slate);
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+}
+
+.toast-body {
+  flex: 1;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-white);
+}
+
+.toast-msg {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.toast-success { border-left: 4px solid var(--fresh-green); }
+.toast-error { border-left: 4px solid var(--red-accent); }
+.toast-warning { border-left: 4px solid var(--warm-amber); }
+.toast-price { border-left: 4px solid var(--lime-accent); }
+.toast-offer { border-left: 4px solid var(--fresh-green); }
+.toast-logistics { border-left: 4px solid var(--sky-blue); }
+.toast-payment { border-left: 4px solid var(--fresh-green); }
+
+/* ----------------------------------------------------
+   Animations
+   ---------------------------------------------------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(40px); }
+}
+
+/* ----------------------------------------------------
+   Responsive Adjustments
+   ---------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 15px;
+    gap: 12px;
+  }
+
+  .header-status-panel {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .app-container {
+    flex-direction: column;
+    margin-top: 130px;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--border-slate);
+    height: auto;
+    padding: 12px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .sidebar-nav a {
+    white-space: nowrap;
+    padding: 8px 14px;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .summary-cards-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
